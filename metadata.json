@@ -1,0 +1,6 @@
+{
+  "name": "Kith",
+  "description": "A modern social media network to share updates and photos, connect with friends, save favorite posts, and browse in light or dark mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

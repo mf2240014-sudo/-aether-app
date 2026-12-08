@@ -1,0 +1,315 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #09090B;
+    color: #F4F4F5;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #09090B;
+    letter-spacing: 0.008em;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button, a, input, textarea, select {
+    outline-color: #34D399;
+  }
+}
+
+/* Cosmic-glass matte black canvas with restrained atmospheric mesh gradients */
+.aether-mesh {
+  background-color: #09090B;
+  background-image:
+    radial-gradient(58rem 36rem at 10% -4%, rgba(16, 185, 129, 0.095), transparent 62%),
+    radial-gradient(50rem 34rem at 88% 6%, rgba(99, 102, 241, 0.075), transparent 60%),
+    radial-gradient(46rem 32rem at 52% 100%, rgba(245, 158, 11, 0.055), transparent 62%);
+  background-attachment: fixed;
+}
+
+/* Frosted cosmic glass panel with razor-thin luminous inner top highlight */
+.aether-glass {
+  background: rgba(20, 20, 25, 0.62);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.065),
+    0 20px 50px -28px rgba(0, 0, 0, 0.85);
+}
+
+.aether-glass-strong {
+  background: rgba(15, 15, 19, 0.84);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
+    0 28px 70px -20px rgba(0, 0, 0, 0.92);
+}
+
+/* Animated rotating orbital gradient rings for Vibe Ring Radar */
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbit-spin 7s linear infinite;
+}
+
+.animate-orbit-med {
+  animation: orbit-spin 4.6s linear infinite;
+}
+
+/* Smooth GPU-composited Ken Burns cinema loops for vertical video cards */
+@keyframes ken-burns-a {
+  0% {
+    transform: scale(1.04) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.13) translate3d(-1.8%, -2.2%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(0%, 0%, 0);
+  }
+}
+
+@keyframes ken-burns-b {
+  0% {
+    transform: scale(1.06) translate3d(-1.2%, 1.2%, 0);
+  }
+  50% {
+    transform: scale(1.14) translate3d(1.5%, -1.8%, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-1.2%, 1.2%, 0);
+  }
+}
+
+@keyframes ken-burns-c {
+  0% {
+    transform: scale(1.05) translate3d(1.2%, -0.8%, 0);
+  }
+  50% {
+    transform: scale(1.12) translate3d(-1.4%, 1.6%, 0);
+  }
+  100% {
+    transform: scale(1.05) translate3d(1.2%, -0.8%, 0);
+  }
+}
+
+.cinema-drift-a {
+  animation: ken-burns-a 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cinema-drift-b {
+  animation: ken-burns-b 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cinema-drift-c {
+  animation: ken-burns-c 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cinema-paused {
+  animation-play-state: paused !important;
+}
+
+/* Subtle diagonal atmospheric light sweep on video loops */
+@keyframes light-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.14;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-light-sweep {
+  animation: light-sweep 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Delicate equalizer bars for live audio / listening statuses */
+@keyframes eq-pulse {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq-pulse 0.9s ease-in-out infinite;
+}
+
+/* Beam arrival flash pulse on Warp Chat */
+@keyframes beam-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55), inset 0 1px 0 0 rgba(52, 211, 153, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(52, 211, 153, 0), inset 0 1px 0 0 rgba(255, 255, 255, 0.065);
+  }
+}
+
+.warp-beam-flash {
+  animation: beam-ring 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Pulsing concentric audio rings for active Voice Lounge speakers */
+@keyframes voice-ring-pulse {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.72;
+  }
+  70% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+}
+
+.animate-voice-ring {
+  animation: voice-ring-pulse 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-voice-ring-delay {
+  animation: voice-ring-pulse 2.1s cubic-bezier(0.16, 1, 0.3, 1) 0.9s infinite;
+  will-change: transform, opacity;
+}
+
+/* Clean scrollbars */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.aether-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(161, 161, 170, 0.22) transparent;
+}
+.aether-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.aether-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.aether-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(161, 161, 170, 0.22);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-orbit-slow,
+  .animate-orbit-med,
+  .cinema-drift-a,
+  .cinema-drift-b,
+  .cinema-drift-c,
+  .animate-light-sweep,
+  .eq-bar,
+  .animate-voice-ring,
+  .animate-voice-ring-delay {
+    animation: none !important;
+  }
+}
+
+/* Dark cosmic-glass Leaflet overrides (zero bright white tile flashes) */
+.aether-leaflet.leaflet-container {
+  background-color: #09090B;
+  font-family: var(--font-sans);
+  outline: none;
+}
+
+.aether-leaflet .leaflet-tile-pane {
+  filter: contrast(1.06) brightness(0.98);
+}
+
+.aether-leaflet .leaflet-control-zoom {
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.85) !important;
+  margin-right: 12px !important;
+  margin-top: 12px !important;
+}
+
+.aether-leaflet .leaflet-control-zoom a {
+  background: rgba(15, 15, 19, 0.88) !important;
+  color: #e4e4e7 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  font-size: 15px !important;
+  backdrop-filter: blur(12px);
+}
+
+.aether-leaflet .leaflet-control-zoom a:hover {
+  background: rgba(16, 185, 129, 0.22) !important;
+  color: #ffffff !important;
+}
+
+.aether-leaflet .leaflet-control-zoom a:last-child {
+  border-bottom: none !important;
+}
+
+.aether-leaflet .leaflet-control-attribution {
+  background: rgba(9, 9, 11, 0.72) !important;
+  color: rgba(161, 161, 170, 0.72) !important;
+  font-size: 9.5px !important;
+  padding: 2px 8px !important;
+  border-top-left-radius: 10px;
+  backdrop-filter: blur(8px);
+}
+
+.aether-leaflet .leaflet-control-attribution a {
+  color: rgba(52, 211, 153, 0.78) !important;
+}
+
+.aether-pin-wrapper {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Mobile bottom safe-area spacing */
+.pb-safe-nav {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
