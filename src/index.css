@@ -31,33 +31,30 @@
   }
 }
 
-/* Cosmic-glass matte black canvas with restrained atmospheric mesh gradients */
+/* Serene matte black canvas with ultra-subtle top atmospheric wash */
 .aether-mesh {
   background-color: #09090B;
   background-image:
-    radial-gradient(58rem 36rem at 10% -4%, rgba(16, 185, 129, 0.095), transparent 62%),
-    radial-gradient(50rem 34rem at 88% 6%, rgba(99, 102, 241, 0.075), transparent 60%),
-    radial-gradient(46rem 32rem at 52% 100%, rgba(245, 158, 11, 0.055), transparent 62%);
+    radial-gradient(64rem 34rem at 20% -8%, rgba(16, 185, 129, 0.045), transparent 65%),
+    radial-gradient(52rem 28rem at 82% -6%, rgba(255, 255, 255, 0.025), transparent 62%);
   background-attachment: fixed;
 }
 
-/* Frosted cosmic glass panel with razor-thin luminous inner top highlight */
+/* Quiet matte-glass panel with single clean elevation */
 .aether-glass {
-  background: rgba(20, 20, 25, 0.62);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.065),
-    0 20px 50px -28px rgba(0, 0, 0, 0.85);
+  background: rgba(17, 17, 21, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px -24px rgba(0, 0, 0, 0.75);
 }
 
 .aether-glass-strong {
-  background: rgba(15, 15, 19, 0.84);
-  backdrop-filter: blur(28px) saturate(165%);
-  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  background: rgba(14, 14, 18, 0.92);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
-    0 28px 70px -20px rgba(0, 0, 0, 0.92);
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+    0 24px 60px -22px rgba(0, 0, 0, 0.88);
 }
 
 /* Animated rotating orbital gradient rings for Vibe Ring Radar */
@@ -141,7 +138,7 @@
     opacity: 0;
   }
   40% {
-    opacity: 0.14;
+    opacity: 0.045;
   }
   100% {
     transform: translateX(220%) skewX(-18deg);
@@ -150,7 +147,7 @@
 }
 
 .animate-light-sweep {
-  animation: light-sweep 9s ease-in-out infinite;
+  animation: light-sweep 16s ease-in-out infinite;
   will-change: transform, opacity;
 }
 
@@ -308,8 +305,8 @@
   border: none !important;
 }
 
-/* Mobile bottom safe-area spacing */
+/* Mobile bottom safe-area spacing — clears floating navigation bar cleanly */
 .pb-safe-nav {
-  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  padding-bottom: calc(5.75rem + env(safe-area-inset-bottom));
 }
 

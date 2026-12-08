@@ -120,29 +120,21 @@ export function VideoLoopPlayer({
         />
       )}
 
-      {/* Subtle atmospheric diagonal light sweep */}
-      {playing && !failed && (
-        <div
-          aria-hidden="true"
-          className="animate-light-sweep pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent"
-        />
-      )}
-
       {/* Crisp cinematic edge scrims for text legibility */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/82"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/80"
       />
 
       {/* Minimal Transport Controls */}
       <div
-        className={`absolute top-3.5 z-20 flex items-center gap-1.5 ${
-          controlsPosition === 'top-left' ? 'left-3.5' : 'right-3.5'
+        className={`absolute top-4 z-20 flex items-center gap-1.5 opacity-80 transition-opacity duration-200 group-hover:opacity-100 ${
+          controlsPosition === 'top-left' ? 'left-4' : 'right-4'
         }`}
         onClick={(e) => e.stopPropagation()}
       >
         {showTimecode && (
-          <span className="font-mono text-[10px] tabular-nums text-white/80 drop-shadow-sm mr-1">
+          <span className="font-mono text-[10px] tabular-nums text-white/80 mr-1">
             {formatTimecode(elapsed)} / {formatTimecode(durationSec)}
           </span>
         )}
@@ -150,7 +142,7 @@ export function VideoLoopPlayer({
           type="button"
           onClick={() => setPlaying((p) => !p)}
           aria-label={playing ? 'Pause loop' : 'Play loop'}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/45 text-white backdrop-blur-md hover:bg-black/65 transition-colors cursor-pointer"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/45 text-white/90 backdrop-blur-md hover:bg-black/70 hover:text-white transition-colors cursor-pointer"
         >
           {playing ? (
             <Pause className="h-3.5 w-3.5" aria-hidden="true" />
@@ -163,10 +155,10 @@ export function VideoLoopPlayer({
           onClick={() => setMuted((m) => !m)}
           aria-label={muted ? 'Enable ambient sound' : 'Mute ambient sound'}
           title={audioLabel ? `${muted ? 'Unmute' : 'Mute'}: ${audioLabel}` : 'Ambient sound'}
-          className={`inline-flex h-8 w-8 items-center justify-center rounded-full border backdrop-blur-md transition-colors cursor-pointer ${
+          className={`inline-flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-md transition-colors cursor-pointer ${
             !muted
-              ? 'border-emerald-400/50 bg-emerald-500/25 text-emerald-200'
-              : 'border-white/15 bg-black/45 text-white/85 hover:bg-black/65'
+              ? 'bg-emerald-500/30 text-emerald-200'
+              : 'bg-black/45 text-white/85 hover:bg-black/70 hover:text-white'
           }`}
         >
           {muted ? (
@@ -192,9 +184,9 @@ export function VideoLoopPlayer({
         }}
         className="group/scrub absolute inset-x-0 bottom-0 z-30 flex h-3 cursor-pointer items-end"
       >
-        <div className="h-[2.5px] w-full bg-white/18 transition-[height] group-hover/scrub:h-1">
+        <div className="h-[2px] w-full bg-white/15 transition-[height] group-hover/scrub:h-1">
           <div
-            className="h-full bg-gradient-to-r from-emerald-400 to-amber-300 transition-[width] duration-100"
+            className="h-full bg-emerald-400/90 transition-[width] duration-100"
             style={{ width: `${progressPct}%` }}
           />
         </div>

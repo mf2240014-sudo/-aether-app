@@ -252,9 +252,9 @@ export default function App() {
   );
   const [highlightedItemId, setHighlightedItemId] = useState<string | null>(null);
 
-  // Warp Chat split-screen dock & drawer state
+  // Warp Chat split-screen dock & drawer state (collapsed by default for a calm, airy canvas)
   const [activeFriendId, setActiveFriendId] = useState<string>('kenji-sato');
-  const [desktopChatOpen, setDesktopChatOpen] = useState(true);
+  const [desktopChatOpen, setDesktopChatOpen] = useState(false);
   const [mobileChatOpen, setMobileChatOpen] = useState(false);
   const [unreadByFriend, setUnreadByFriend] = useState<Record<string, number>>({
     'claire-beaumont': 1,
@@ -277,7 +277,7 @@ export default function App() {
   const [authReady, setAuthReady] = useState(false);
   const [guestMode, setGuestMode] = useState<boolean>(() => {
     try {
-      return window.sessionStorage.getItem(GUEST_SESSION_KEY) === '1';
+      return window.localStorage.getItem(GUEST_SESSION_KEY) === '1';
     } catch {
       return false;
     }
@@ -651,7 +651,7 @@ export default function App() {
     setGuestMode(true);
     setAuthModalOpen(false);
     try {
-      window.sessionStorage.setItem(GUEST_SESSION_KEY, '1');
+      window.localStorage.setItem(GUEST_SESSION_KEY, '1');
     } catch {}
   }, []);
 
@@ -660,7 +660,7 @@ export default function App() {
       await signOut(auth);
       setGuestMode(false);
       try {
-        window.sessionStorage.removeItem(GUEST_SESSION_KEY);
+        window.localStorage.removeItem(GUEST_SESSION_KEY);
       } catch {}
       setItems(loadStored(STORAGE_KEYS.items, INITIAL_CANVAS_ITEMS));
       setChats(loadStored(STORAGE_KEYS.chats, INITIAL_WARP_CHATS));
@@ -2201,8 +2201,8 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="aether-mesh relative min-h-screen overflow-x-clip bg-[#09090B] text-zinc-100 selection:bg-emerald-400/30 selection:text-emerald-100">
         {/* Minimal 3-Zone Sticky Glass Header */}
-        <header className="sticky top-0 z-30 h-14 border-b border-white/[0.07] bg-[#09090B]/75 backdrop-blur-xl">
-          <div className="mx-auto flex h-full w-full max-w-[1560px] items-center justify-between gap-2.5 sm:gap-3 px-4 sm:px-6">
+        <header className="sticky top-0 z-30 h-[60px] border-b border-white/[0.06] bg-[#09090B]/85 backdrop-blur-xl">
+          <div className="mx-auto flex h-full w-full max-w-[1440px] items-center justify-between gap-3 sm:gap-6 px-4 sm:px-6 lg:px-8">
             {/* Brand Wordmark */}
             <button
               type="button"
@@ -2217,27 +2217,19 @@ export default function App() {
             >
               <span
                 aria-hidden="true"
-                className="relative flex h-6 w-6 items-center justify-center"
+                className="relative flex h-5 w-5 items-center justify-center rounded-full border border-emerald-400/55 bg-emerald-500/10 transition-colors group-hover:border-emerald-300"
               >
-                <span
-                  className="animate-orbit-slow absolute inset-0 rounded-full"
-                  style={{
-                    background:
-                      'conic-gradient(from 0deg, #10B981, #F59E0B, rgba(255,255,255,0.12), #10B981)',
-                  }}
-                />
-                <span className="relative h-4 w-4 rounded-full bg-[#09090B]" />
-                <span className="absolute h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               </span>
-              <span className="font-display text-[15px] font-semibold tracking-[0.22em] text-white">
+              <span className="font-display text-[15px] font-semibold tracking-[0.2em] text-white">
                 AETHER
               </span>
             </button>
 
             {/* Center Search */}
-            <div className="relative mx-auto w-full max-w-md min-w-0">
+            <div className="relative mx-auto w-full max-w-sm min-w-0">
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500"
                 aria-hidden="true"
               />
               <label htmlFor="aether-search" className="sr-only">
@@ -2253,10 +2245,10 @@ export default function App() {
                   mode === 'pods'
                     ? activePod
                       ? `Search ${activePod.name}...`
-                      : 'Search Pods, cities...'
-                    : 'Search canvas, people...'
+                      : 'Search Pods...'
+                    : 'Search...'
                 }
-                className="h-9 w-full rounded-full border border-white/[0.08] bg-white/[0.04] pl-9 pr-8 sm:pr-14 text-xs text-zinc-100 placeholder:text-zinc-500 transition-colors focus:border-emerald-400/50 focus:bg-black/45 focus:outline-none"
+                className="h-9 w-full rounded-full border border-transparent bg-white/[0.045] pl-9 pr-8 sm:pr-12 text-xs text-zinc-100 placeholder:text-zinc-500 transition-all hover:bg-white/[0.065] focus:border-white/[0.14] focus:bg-[#111115] focus:outline-none"
               />
               {searchQuery ? (
                 <button
@@ -2270,15 +2262,15 @@ export default function App() {
               ) : (
                 <kbd
                   aria-hidden="true"
-                  className="pointer-events-none hidden sm:inline-block absolute right-3 top-1/2 -translate-y-1/2 font-mono text-[10px] text-zinc-500"
+                  className="pointer-events-none hidden sm:inline-block absolute right-3.5 top-1/2 -translate-y-1/2 font-mono text-[10px] text-zinc-600"
                 >
                   ⌘K
                 </kbd>
               )}
             </div>
 
-            {/* Right Controls */}
-            <div className="flex shrink-0 items-center gap-2">
+            {/* Right Controls — Quiet, Unboxed Ghost Actions */}
+            <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
               <button
                 type="button"
                 onClick={() => {
@@ -2290,22 +2282,24 @@ export default function App() {
                   }
                 }}
                 aria-pressed={savedOnly}
-                title={savedOnly ? 'Showing saved cards' : 'Filter saved cards'}
-                className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                aria-label={savedOnly ? 'Showing saved cards' : `Saved cards (${savedCount})`}
+                title={savedOnly ? 'Showing saved cards' : `Saved (${savedCount})`}
+                className={`inline-flex h-9 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   savedOnly
-                    ? 'border-amber-400/45 bg-amber-400/15 text-amber-200'
-                    : 'border-white/[0.08] bg-white/[0.03] text-zinc-300 hover:bg-white/[0.08] hover:text-white'
+                    ? 'bg-amber-400/14 text-amber-200'
+                    : 'text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-100'
                 }`}
               >
                 <Bookmark
-                  className="h-3.5 w-3.5"
+                  className="h-4 w-4"
                   fill={savedOnly ? 'currentColor' : 'none'}
                   aria-hidden="true"
                 />
-                <span className="hidden md:inline">Saved</span>
-                <span className="font-mono text-[10.5px] tabular-nums opacity-75">
-                  {savedCount}
-                </span>
+                {savedCount > 0 && (
+                  <span className="hidden sm:inline font-mono text-[10.5px] tabular-nums opacity-75">
+                    {savedCount}
+                  </span>
+                )}
               </button>
 
               <button
@@ -2313,14 +2307,15 @@ export default function App() {
                 onClick={handleToggleWarpButton}
                 aria-pressed={showDesktopWarp || mobileChatOpen}
                 aria-label="Toggle Warp Chat"
-                className={`relative hidden md:inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                title="Warp Chat"
+                className={`relative hidden md:inline-flex h-9 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   showDesktopWarp || mobileChatOpen
-                    ? 'border-emerald-400/35 bg-emerald-500/12 text-emerald-200'
-                    : 'border-white/[0.08] bg-white/[0.04] text-zinc-200 hover:bg-white/[0.09] hover:text-white'
+                    ? 'bg-emerald-500/14 text-emerald-200'
+                    : 'text-zinc-300 hover:bg-white/[0.06] hover:text-white'
                 }`}
               >
-                <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Warp</span>
+                <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                <span>Chat</span>
                 {totalUnread > 0 && (
                   <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-400 px-1 font-mono text-[9.5px] font-bold text-[#05140E]">
                     {totalUnread}
@@ -2328,23 +2323,27 @@ export default function App() {
                 )}
               </button>
 
+              <span
+                aria-hidden="true"
+                className="mx-1 hidden sm:block h-4 w-px bg-white/[0.08]"
+              />
+
               {isAuthenticated && self ? (
-                <div className="flex shrink-0 items-center gap-1.5">
+                <div className="flex shrink-0 items-center gap-1">
                   <button
                     type="button"
                     onClick={() => setProfilePersonId(self.id)}
                     aria-label={`Open profile for ${self.name}`}
                     title={`${self.name} · Profile`}
-                    className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.04] p-0.5 sm:pr-3 hover:border-white/[0.2] hover:bg-white/[0.08] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-emerald-400"
+                    className="inline-flex h-9 shrink-0 items-center gap-2 rounded-full p-0.5 sm:pr-2.5 hover:bg-white/[0.06] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-emerald-400"
                   >
                     <OrbAvatar
                       name={self.name}
                       src={self.avatarUrl}
                       tone={self.ringTone}
                       size="sm"
-                      orbit
                     />
-                    <span className="hidden sm:inline max-w-[100px] truncate font-display text-xs font-medium text-white">
+                    <span className="hidden sm:inline max-w-[96px] truncate font-display text-xs font-medium text-zinc-100">
                       {self.name.split(' ')[0]}
                     </span>
                   </button>
@@ -2353,7 +2352,7 @@ export default function App() {
                     onClick={handleSignOut}
                     aria-label="Log out"
                     title="Log out"
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/[0.08] bg-white/[0.03] text-zinc-400 hover:border-rose-400/40 hover:bg-rose-500/15 hover:text-rose-200 transition-colors cursor-pointer"
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-zinc-500 hover:bg-white/[0.06] hover:text-rose-300 transition-colors cursor-pointer"
                   >
                     <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
@@ -2363,9 +2362,9 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setAuthModalOpen(true)}
-                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/12 px-2.5 sm:px-3 text-xs font-semibold text-emerald-200 hover:bg-emerald-500/20 transition-colors whitespace-nowrap cursor-pointer"
+                    className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-white/[0.08] px-3 text-xs font-medium text-white hover:bg-white/[0.14] transition-colors whitespace-nowrap cursor-pointer"
                   >
-                    <LogIn className="h-3.5 w-3.5" aria-hidden="true" />
+                    <LogIn className="h-3.5 w-3.5 sm:hidden" aria-hidden="true" />
                     <span className="hidden sm:inline">Sign In</span>
                   </button>
                   {self && (
@@ -2374,14 +2373,13 @@ export default function App() {
                       onClick={() => setProfilePersonId(self.id)}
                       aria-label="Open guest profile"
                       title={`${self.name} (Guest Demo)`}
-                      className="shrink-0 rounded-full transition-transform hover:scale-105 cursor-pointer focus-visible:outline-2 focus-visible:outline-emerald-400"
+                      className="shrink-0 rounded-full transition-opacity hover:opacity-90 cursor-pointer focus-visible:outline-2 focus-visible:outline-emerald-400"
                     >
                       <OrbAvatar
                         name={self.name}
                         src={self.avatarUrl}
                         tone={self.ringTone}
                         size="sm"
-                        orbit
                       />
                     </button>
                   )}
@@ -2391,10 +2389,14 @@ export default function App() {
           </div>
         </header>
 
-        {/* Main Split-Screen Workspace */}
-        <div className="mx-auto flex w-full max-w-[1560px] gap-5 px-4 sm:px-6 pt-3.5 sm:pt-4 pb-safe-nav md:pb-28">
+        {/* Main Workspace — Centered & Airy, Expands Smoothly When Chat Dock or Wide Workspace Is Active */}
+        <div
+          className={`mx-auto flex w-full gap-6 px-4 sm:px-6 lg:px-8 pt-6 sm:pt-7 pb-safe-nav md:pb-28 transition-[max-width] duration-300 ${
+            showDesktopWarp || inWideWorkspace ? 'max-w-[1440px]' : 'max-w-[1060px]'
+          }`}
+        >
           {/* Primary Canvas Stage */}
-          <main className="min-w-0 flex-1 space-y-4 sm:space-y-5">
+          <main className="min-w-0 flex-1 space-y-6 sm:space-y-7">
             {/* Top Interactive Vibe Ring Radar */}
             {mode !== 'cinema' && mode !== 'pods' && mode !== 'radar' && (
               <VibeRingRadar
@@ -2408,35 +2410,35 @@ export default function App() {
 
             {/* Slim Editorial Section Header / Active Filter Reset */}
             {!inPodWorkspace && (
-              <div className="flex flex-wrap items-baseline justify-between gap-3 px-1">
+              <div className="flex flex-wrap items-baseline justify-between gap-3">
                 <div className="flex items-baseline gap-2.5 min-w-0">
-                  <h1 className="font-display text-lg font-semibold tracking-tight text-white">
+                  <h1 className="font-display text-xl font-semibold tracking-tight text-white">
                     {mode === 'explore'
                       ? savedOnly
-                        ? 'Saved Canvas'
-                        : 'Smart Canvas'
+                        ? 'Saved'
+                        : 'Explore'
                       : mode === 'thoughts'
                         ? 'Pure Thoughts'
                         : mode === 'pods'
-                          ? 'Community Pods'
+                          ? 'Pods'
                           : mode === 'radar'
                             ? 'Dhaka Radar'
                             : 'Cinema'}
                   </h1>
                   <span className="font-mono text-[11px] tabular-nums text-zinc-500">
                     {mode === 'explore'
-                      ? `${filteredItems.length} ${filteredItems.length === 1 ? 'card' : 'cards'}`
+                      ? `${filteredItems.length}`
                       : mode === 'thoughts'
-                        ? `${thoughtItems.length} ${thoughtItems.length === 1 ? 'note' : 'notes'}`
+                        ? `${thoughtItems.length}`
                         : mode === 'pods'
-                          ? `${pods.length} ${pods.length === 1 ? 'space' : 'spaces'}`
+                          ? `${pods.length}`
                           : mode === 'radar'
-                            ? `${plannerSpots.length} ${plannerSpots.length === 1 ? 'spot' : 'spots'} in planner`
-                            : `${videoItems.length} ${videoItems.length === 1 ? 'loop' : 'loops'}`}
+                            ? `${plannerSpots.length} spots`
+                            : `${videoItems.length}`}
                   </span>
                   {searchQuery.trim() && (
                     <span className="truncate text-xs text-zinc-400">
-                      · matching &ldquo;{searchQuery.trim()}&rdquo;
+                      · &ldquo;{searchQuery.trim()}&rdquo;
                     </span>
                   )}
                 </div>
@@ -2448,10 +2450,10 @@ export default function App() {
                       setSearchQuery('');
                       setSavedOnly(false);
                     }}
-                    className="inline-flex items-center gap-1 text-xs text-emerald-300 hover:text-emerald-200 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs text-emerald-400 hover:text-emerald-300 transition-colors cursor-pointer"
                   >
                     <X className="h-3 w-3" aria-hidden="true" />
-                    <span>Reset filter</span>
+                    <span>Clear</span>
                   </button>
                 )}
               </div>
@@ -2466,17 +2468,17 @@ export default function App() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.22 }}
-                  className="space-y-4"
+                  className="space-y-6"
                 >
                   {bentoClusters.length === 0 ? (
-                    <div className="aether-glass flex min-h-[320px] flex-col items-center justify-center rounded-[28px] border border-white/[0.08] p-8 text-center">
+                    <div className="aether-glass flex min-h-[320px] flex-col items-center justify-center rounded-[22px] border border-white/[0.07] p-8 text-center">
                       <p className="font-display text-lg font-semibold text-white">
                         Nothing matches this view
                       </p>
-                      <p className="mt-1 max-w-sm text-xs text-zinc-400">
+                      <p className="mt-1.5 max-w-sm text-xs text-zinc-400">
                         Try clearing your filter or drop a new thought, frame, or video loop onto the canvas.
                       </p>
-                      <div className="mt-5 flex items-center gap-2">
+                      <div className="mt-5 flex items-center gap-2.5">
                         {hasActiveFilter && (
                           <button
                             type="button"
@@ -2484,9 +2486,9 @@ export default function App() {
                               setSearchQuery('');
                               setSavedOnly(false);
                             }}
-                            className="h-9 rounded-xl border border-white/12 px-4 text-xs font-medium text-zinc-200 hover:bg-white/[0.08] cursor-pointer"
+                            className="h-9 rounded-full border border-white/12 px-4 text-xs font-medium text-zinc-200 hover:bg-white/[0.08] cursor-pointer"
                           >
-                            Show all cards
+                            Show all
                           </button>
                         )}
                         <button
@@ -2495,10 +2497,10 @@ export default function App() {
                             setCreateInitialKind('thought');
                             setCreateOpen(true);
                           }}
-                          className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-emerald-400 px-4 text-xs font-semibold text-[#05140E] hover:bg-emerald-300 cursor-pointer"
+                          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-emerald-400 px-4 text-xs font-semibold text-[#05140E] hover:bg-emerald-300 cursor-pointer"
                         >
                           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Create card</span>
+                          <span>Create</span>
                         </button>
                       </div>
                     </div>
@@ -2508,17 +2510,17 @@ export default function App() {
                         return (
                           <div
                             key={cluster.key}
-                            className="grid grid-cols-1 gap-4 md:grid-cols-12 items-stretch"
+                            className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-12 items-stretch"
                           >
                             <div
                               className={`md:col-span-5 flex ${
                                 cluster.videoRight ? 'md:order-2' : 'md:order-1'
                               }`}
                             >
-                              {renderCard(cluster.video, 'w-full min-h-[500px] md:min-h-[560px]')}
+                              {renderCard(cluster.video, 'w-full min-h-[480px] md:min-h-[540px]')}
                             </div>
                             <div
-                              className={`md:col-span-7 flex flex-col gap-4 ${
+                              className={`md:col-span-7 flex flex-col gap-5 sm:gap-6 ${
                                 cluster.videoRight ? 'md:order-1' : 'md:order-2'
                               }`}
                             >
@@ -2533,7 +2535,7 @@ export default function App() {
                         return (
                           <div
                             key={cluster.key}
-                            className="grid grid-cols-1 gap-4 md:grid-cols-12 items-stretch"
+                            className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-12 items-stretch"
                           >
                             <div
                               className={`md:col-span-5 flex ${
@@ -2557,14 +2559,14 @@ export default function App() {
                         return (
                           <div
                             key={cluster.key}
-                            className={`grid grid-cols-1 gap-4 ${
+                            className={`grid grid-cols-1 gap-5 sm:gap-6 ${
                               cluster.videos.length === 1
                                 ? 'max-w-md mx-auto'
                                 : 'md:grid-cols-2'
                             }`}
                           >
                             {cluster.videos.map((v) =>
-                              renderCard(v, 'min-h-[480px]'),
+                              renderCard(v, 'min-h-[460px]'),
                             )}
                           </div>
                         );
@@ -2589,7 +2591,7 @@ export default function App() {
                         return (
                           <div
                             key={cluster.key}
-                            className="grid grid-cols-1 gap-4 md:grid-cols-12 items-stretch"
+                            className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-12 items-stretch"
                           >
                             <div className={`${leftSpan} flex`}>
                               {renderCard(cluster.left, 'w-full', 'h-60 sm:h-64')}
@@ -2618,7 +2620,7 @@ export default function App() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.22 }}
-                  className="mx-auto max-w-2xl space-y-4"
+                  className="mx-auto max-w-2xl space-y-5"
                 >
                   {thoughtItems.length === 0 ? (
                     <div className="aether-glass flex min-h-[320px] flex-col items-center justify-center rounded-[28px] border border-white/[0.08] p-8 text-center">

@@ -137,69 +137,22 @@ export function VibeRingRadar({
   return (
     <section
       aria-label="Live Vibe Ring Radar"
-      className="aether-glass relative overflow-hidden rounded-[24px] border border-white/[0.08] px-4 py-3.5 sm:px-5"
+      className="relative border-b border-white/[0.06] pb-5"
     >
-      {/* Subtle SVG Radar Arc Backdrop */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 900 130"
-        preserveAspectRatio="xMidYMid slice"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.18]"
-      >
-        <ellipse
-          cx="450"
-          cy="145"
-          rx="420"
-          ry="110"
-          fill="none"
-          stroke="url(#radarGrad)"
-          strokeWidth="0.75"
-          strokeDasharray="4 6"
-        />
-        <ellipse
-          cx="450"
-          cy="145"
-          rx="270"
-          ry="74"
-          fill="none"
-          stroke="url(#radarGrad)"
-          strokeWidth="0.75"
-        />
-        <line
-          x1="0"
-          y1="65"
-          x2="900"
-          y2="65"
-          stroke="rgba(255,255,255,0.06)"
-          strokeWidth="0.75"
-        />
-        <defs>
-          <linearGradient id="radarGrad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#10B981" stopOpacity="0" />
-            <stop offset="35%" stopColor="#34D399" stopOpacity="0.65" />
-            <stop offset="65%" stopColor="#F59E0B" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#818CF8" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-      </svg>
-
       {/* Header Row */}
-      <div className="relative z-10 mb-3 flex items-center justify-between gap-4">
+      <div className="mb-3.5 flex items-baseline justify-between gap-4">
         <div className="flex items-baseline gap-2.5">
-          <h2 className="font-display text-[13px] font-semibold tracking-wide text-zinc-100">
+          <h2 className="font-display text-xs font-medium uppercase tracking-[0.14em] text-zinc-400">
             Live Radar
           </h2>
-          <span className="font-mono text-[11px] tabular-nums text-zinc-400">
-            {people.filter((p) => p.isOnline && !p.isSelf).length} active nearby
+          <span className="font-mono text-[11px] tabular-nums text-zinc-500">
+            · {people.filter((p) => p.isOnline && !p.isSelf).length} active
           </span>
         </div>
-        <span className="hidden sm:inline text-[11px] text-zinc-500">
-          Tap a ring to react or drop a voice note
-        </span>
       </div>
 
       {/* Horizontal Orbital Nodes */}
-      <div className="no-scrollbar relative z-10 flex items-start gap-3.5 overflow-x-auto pb-0.5 snap-x">
+      <div className="no-scrollbar flex items-start gap-4 sm:gap-5 overflow-x-auto pb-1 snap-x">
         {people.map((person) => {
           const Icon = ACTIVITY_ICONS[person.statusIcon] ?? Headphones;
           const style = RING_STYLES[person.ringTone];
@@ -211,7 +164,7 @@ export function VibeRingRadar({
               type="button"
               onClick={() => setSelectedId(isSelected ? null : person.id)}
               aria-label={`${person.isSelf ? 'Your status' : person.name}: ${person.statusLabel}`}
-              className="group flex w-[92px] shrink-0 snap-start flex-col items-center gap-1.5 rounded-2xl py-1 text-center transition-transform duration-200 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-emerald-400"
+              className="group flex w-[76px] sm:w-[84px] shrink-0 snap-start flex-col items-center gap-2 text-center transition-transform duration-200 hover:-translate-y-0.5 cursor-pointer focus-visible:outline-2 focus-visible:outline-emerald-400"
             >
               <div className="relative">
                 <OrbAvatar
@@ -219,33 +172,34 @@ export function VibeRingRadar({
                   src={person.avatarUrl}
                   tone={person.ringTone}
                   size="lg"
-                  orbit
+                  orbit={person.isOnline}
                   orbitFast={Boolean(person.isLiveAudio)}
-                  glow
                   className={`transition-transform duration-200 ${
-                    isSelected ? 'scale-105' : 'group-hover:scale-[1.04]'
+                    isSelected ? 'scale-105' : 'group-hover:scale-[1.03]'
                   }`}
                 />
-                {/* Tiny floating activity micro-icon at bottom right of the ring */}
+                {/* Subtle activity micro-badge */}
                 <span
                   aria-hidden="true"
-                  className="absolute -bottom-0.5 -right-0.5 z-20 flex h-5 w-5 items-center justify-center rounded-full border border-white/15 bg-[#0D0D11] shadow-md"
+                  className="absolute -bottom-0.5 -right-0.5 z-20 flex h-5 w-5 items-center justify-center rounded-full border border-white/10 bg-[#0D0D11] text-zinc-300 transition-colors group-hover:border-white/20"
                 >
-                  <Icon className={`h-2.5 w-2.5 ${style.text}`} />
+                  <Icon className={`h-2.5 w-2.5 ${person.isLiveAudio ? style.text : 'text-zinc-400 group-hover:text-zinc-200'}`} />
                 </span>
               </div>
 
-              <div className="w-full min-w-0 px-0.5">
+              <div className="w-full min-w-0">
                 <p className="truncate font-display text-xs font-medium text-zinc-100">
                   {person.isSelf ? 'You' : person.name.split(' ')[0]}
                 </p>
                 <p
-                  className={`flex items-center justify-center gap-1 truncate text-[10.5px] ${style.text}`}
+                  className={`mt-0.5 flex items-center justify-center gap-1 truncate text-[10.5px] transition-colors ${
+                    person.isLiveAudio ? style.text : 'text-zinc-500 group-hover:text-zinc-300'
+                  }`}
                 >
                   {person.isLiveAudio && (
                     <span
                       aria-hidden="true"
-                      className="inline-flex h-2.5 items-end gap-[1.5px] shrink-0"
+                      className="inline-flex h-2 items-end gap-[1.5px] shrink-0"
                     >
                       <span
                         className={`eq-bar h-full w-[1.5px] rounded-full ${style.dot}`}

@@ -178,72 +178,52 @@ export function AuthModal({
           aria-modal="true"
           aria-label="Sign in to AETHER"
         >
-          {/* Deep cosmic backdrop */}
+          {/* Deep matte backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
             onClick={() => (onClose ? onClose() : onContinueAsGuest())}
-            className="fixed inset-0 bg-[#050507]/85 backdrop-blur-2xl"
+            className="fixed inset-0 bg-[#050507]/82 backdrop-blur-xl"
             aria-hidden="true"
-          />
-
-          {/* Ambient glowing mesh behind card */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.22)_0%,rgba(245,158,11,0.1)_42%,transparent_72%)] blur-3xl"
           />
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 18 }}
+            initial={{ opacity: 0, scale: 0.96, y: 14 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 12 }}
-            transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-            className="aether-glass-strong relative z-10 w-full max-w-[420px] overflow-hidden rounded-[30px] border border-white/[0.15] shadow-[0_32px_90px_-16px_rgba(0,0,0,0.96)]"
+            exit={{ opacity: 0, scale: 0.97, y: 8 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+            className="aether-glass-strong relative z-10 w-full max-w-[400px] overflow-hidden rounded-[26px] border border-white/[0.1]"
           >
-            {/* Subtle top luminous gradient wash */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-emerald-500/[0.14] via-amber-400/[0.04] to-transparent"
-            />
-
             {/* Close Button */}
             <button
               type="button"
               onClick={() => (onClose ? onClose() : onContinueAsGuest())}
               aria-label="Close sign in"
-              className="absolute right-4 top-4 z-20 inline-flex h-8 w-8 items-center justify-center rounded-full text-zinc-400 hover:bg-white/[0.1] hover:text-white transition-colors cursor-pointer"
+              className="absolute right-4 top-4 z-20 inline-flex h-8 w-8 items-center justify-center rounded-full text-zinc-500 hover:bg-white/[0.08] hover:text-white transition-colors cursor-pointer"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
 
             <div className="relative z-10 p-6 sm:p-7">
-              {/* Orbiting Brand Mark */}
+              {/* Minimal Brand Mark */}
               <div className="flex flex-col items-center text-center">
                 <span
                   aria-hidden="true"
-                  className="relative flex h-12 w-12 items-center justify-center"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-emerald-400/45 bg-emerald-500/10"
                 >
-                  <span
-                    className="animate-orbit-slow absolute inset-0 rounded-full"
-                    style={{
-                      background:
-                        'conic-gradient(from 0deg, #10B981, #F59E0B, rgba(255,255,255,0.15), #10B981)',
-                    }}
-                  />
-                  <span className="relative h-9 w-9 rounded-full bg-[#09090B]" />
-                  <span className="absolute h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.9)]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
                 </span>
 
-                <p className="mt-3 font-display text-sm font-semibold tracking-[0.26em] text-white">
+                <p className="mt-3 font-display text-xs font-semibold tracking-[0.26em] text-zinc-400">
                   AETHER
                 </p>
                 <h1 className="mt-1.5 font-display text-2xl font-semibold tracking-tight text-white [text-wrap:balance]">
-                  {tab === 'login' ? 'Step into your orbit' : 'Create your frequency'}
+                  {tab === 'login' ? 'Welcome back' : 'Create account'}
                 </h1>
-                <p className="mt-1 text-xs leading-relaxed text-zinc-400 max-w-[300px]">
-                  Sync posts, Sparks, Warp Chats, Pods, and Dhaka hangout plans in real time across devices.
+                <p className="mt-1 text-xs leading-relaxed text-zinc-400 max-w-[270px]">
+                  Save your posts, chats, Pods, and Dhaka plans across devices.
                 </p>
               </div>
 

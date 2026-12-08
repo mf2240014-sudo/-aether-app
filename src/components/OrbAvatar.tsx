@@ -40,15 +40,15 @@ export function OrbAvatar({
   return (
     <span
       className={`relative inline-flex shrink-0 items-center justify-center rounded-full select-none ${dim.outer} ${
-        glow ? style.glow : ''
+        glow && orbitFast ? style.glow : ''
       } ${className}`}
     >
-      {/* Glowing rotating orbital conic ring */}
+      {/* Clean hairline orbital ring — only spins during active live audio */}
       {orbit && (
         <span
           aria-hidden="true"
-          className={`absolute inset-0 rounded-full ${
-            orbitFast ? 'animate-orbit-med' : 'animate-orbit-slow'
+          className={`absolute inset-0 rounded-full transition-opacity duration-200 ${
+            orbitFast ? 'animate-orbit-slow opacity-95' : 'opacity-70'
           }`}
           style={{ background: style.conic }}
         />
@@ -57,7 +57,7 @@ export function OrbAvatar({
       {/* Inner avatar face */}
       <span
         className={`relative z-10 flex h-full w-full items-center justify-center overflow-hidden rounded-full ${
-          orbit ? 'scale-[0.88] border-2 border-[#09090B]' : 'border border-white/15'
+          orbit ? 'scale-[0.90] border-2 border-[#09090B]' : 'border border-white/10'
         } ${showImg ? 'bg-zinc-900' : `${style.avatarBg} font-display font-semibold tracking-tight ${dim.text}`}`}
       >
         {showImg ? (

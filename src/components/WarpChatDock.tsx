@@ -272,38 +272,33 @@ export function WarpChatDock({
     <div
       className={`flex h-full flex-col overflow-hidden ${
         isDrawer
-          ? 'bg-[#0B0B0F] sm:aether-glass rounded-none border-0 sm:rounded-l-[28px] sm:border sm:border-r-0 sm:border-white/[0.1]'
-          : 'aether-glass rounded-[26px] border border-white/[0.09]'
+          ? 'bg-[#0A0A0D] sm:aether-glass rounded-none border-0 sm:rounded-l-[24px] sm:border sm:border-r-0 sm:border-white/[0.08]'
+          : 'aether-glass rounded-[22px] border border-white/[0.07]'
       } ${flashing ? 'warp-beam-flash sm:border-emerald-400/50' : ''}`}
     >
       {/* Top Header */}
-      <div className="flex items-center justify-between gap-2 border-b border-white/[0.08] px-3.5 sm:px-4 py-3">
+      <div className="flex items-center justify-between gap-2 border-b border-white/[0.06] px-4 py-3">
         <div className="flex min-w-0 items-center gap-2.5">
           {isDrawer && (
             <button
               type="button"
               onClick={onCloseMobile}
               aria-label="Back to feed"
-              className="sm:hidden inline-flex h-9 shrink-0 items-center gap-1 rounded-xl border border-white/[0.1] bg-white/[0.05] px-2.5 text-xs font-medium text-zinc-100 active:bg-white/[0.14] hover:bg-white/[0.1] transition-colors whitespace-nowrap cursor-pointer"
+              className="sm:hidden inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-white/[0.06] px-2.5 text-xs font-medium text-zinc-100 active:bg-white/[0.14] hover:bg-white/[0.1] transition-colors whitespace-nowrap cursor-pointer"
             >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Back</span>
             </button>
           )}
-          <div className="min-w-0">
-            <h2 className="font-display text-sm font-semibold tracking-tight text-white truncate">
-              Warp Chat
-            </h2>
-            <p className="text-[11px] text-zinc-400 truncate">
-              Beam any card or drop a waveform
-            </p>
-          </div>
+          <h2 className="font-display text-sm font-semibold tracking-tight text-white truncate">
+            Warp Chat
+          </h2>
         </div>
         <button
           type="button"
           onClick={isDrawer ? onCloseMobile : onToggleDesktop}
           aria-label="Close Warp Chat"
-          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-zinc-400 hover:bg-white/[0.08] hover:text-white transition-colors cursor-pointer"
+          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-zinc-500 hover:bg-white/[0.07] hover:text-white transition-colors cursor-pointer"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -358,13 +353,13 @@ export function WarpChatDock({
           </span>
           <span className={`truncate ${tone.text}`}>{activeFriend.statusLabel}</span>
         </div>
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center gap-0.5">
           <button
             type="button"
             onClick={() => onStartDirectCall(activeFriend, 'audio')}
             aria-label={`Start audio call with ${activeFriend.name}`}
             title={`Audio call ${activeFriend.name.split(' ')[0]}`}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-zinc-200 hover:border-emerald-400/45 hover:bg-emerald-500/15 hover:text-emerald-200 transition-colors cursor-pointer"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-full text-zinc-400 hover:bg-white/[0.08] hover:text-emerald-300 transition-colors cursor-pointer"
           >
             <Phone className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
@@ -373,7 +368,7 @@ export function WarpChatDock({
             onClick={() => onStartDirectCall(activeFriend, 'video')}
             aria-label={`Start video call with ${activeFriend.name}`}
             title={`Video call ${activeFriend.name.split(' ')[0]}`}
-            className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-zinc-200 hover:border-emerald-400/45 hover:bg-emerald-500/15 hover:text-emerald-200 transition-colors cursor-pointer"
+            className="inline-flex h-7 w-7 items-center justify-center rounded-full text-zinc-400 hover:bg-white/[0.08] hover:text-emerald-300 transition-colors cursor-pointer"
           >
             <Video className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
@@ -417,8 +412,8 @@ export function WarpChatDock({
                   <div
                     className={`max-w-[85%] rounded-2xl px-3.5 py-2 text-[13px] leading-relaxed break-words ${
                       isMe
-                        ? 'border border-emerald-400/25 bg-emerald-500/[0.16] text-emerald-50'
-                        : 'border border-white/[0.08] bg-white/[0.06] text-zinc-100'
+                        ? 'bg-emerald-500/[0.18] text-emerald-50'
+                        : 'bg-white/[0.06] text-zinc-100'
                     }`}
                   >
                     {msg.text}
@@ -628,9 +623,9 @@ export function WarpChatDock({
       {desktopVisible && (
         <aside
           aria-label="Warp Chat dock"
-          className="hidden xl:block w-[352px] 2xl:w-[378px] shrink-0"
+          className="hidden xl:block w-[336px] 2xl:w-[356px] shrink-0"
         >
-          <div className="sticky top-[4.5rem] h-[calc(100vh-5.4rem)]">
+          <div className="sticky top-[4.85rem] h-[calc(100vh-5.85rem)]">
             {dockBody(false)}
           </div>
         </aside>

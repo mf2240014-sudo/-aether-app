@@ -122,10 +122,10 @@ export function CanvasCard({
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
         id={`canvas-${item.id}`}
-        className={`aether-glass group relative flex flex-col justify-between overflow-hidden rounded-[26px] border transition-colors duration-200 ${
+        className={`aether-glass group relative flex flex-col justify-between overflow-hidden rounded-[22px] border transition-colors duration-200 ${
           highlighted
-            ? 'border-amber-300/75 shadow-[0_0_32px_-8px_rgba(245,158,11,0.55)]'
-            : 'border-amber-400/25 hover:border-amber-400/45'
+            ? 'border-amber-300/65'
+            : 'border-amber-400/20 hover:border-amber-400/35'
         } ${className}`}
       >
         {/* Blurred background preview veil */}
@@ -134,16 +134,16 @@ export function CanvasCard({
             src={item.mediaUrl}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-2xl"
+            className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-20 blur-2xl"
           />
         )}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-br from-amber-500/[0.12] via-[#09090B]/75 to-emerald-500/[0.08] backdrop-blur-xl"
+          className="pointer-events-none absolute inset-0 bg-[#0D0D11]/82 backdrop-blur-xl"
         />
 
         {/* Author Row */}
-        <div className="relative z-10 flex items-center justify-between gap-2 px-5 pt-4 pb-2">
+        <div className="relative z-10 flex items-center justify-between gap-2 px-5 sm:px-6 pt-5 pb-2">
           <button
             type="button"
             onClick={() => onOpenProfile(author.id)}
@@ -154,14 +154,13 @@ export function CanvasCard({
               src={author.avatarUrl}
               tone="amber"
               size="sm"
-              orbit
             />
             <div className="min-w-0">
               <p className="truncate font-display text-[13px] font-semibold text-zinc-100 group-hover/auth:underline">
                 {author.name}
               </p>
-              <p className="flex items-center gap-1.5 truncate text-[11px] text-zinc-400">
-                <span className="font-mono text-amber-300">Time Capsule</span>
+              <p className="flex items-center gap-1.5 truncate text-[11px] text-zinc-500">
+                <span className="text-amber-300/90">Time Capsule</span>
                 <span aria-hidden="true">·</span>
                 <span className="truncate">{item.kind}</span>
               </p>
@@ -174,7 +173,7 @@ export function CanvasCard({
               onClick={() => onDelete(item.id)}
               aria-label="Delete time capsule"
               title="Delete post"
-              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-zinc-400 hover:bg-rose-500/15 hover:text-rose-300 transition-colors cursor-pointer"
+              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-zinc-500 hover:bg-rose-500/15 hover:text-rose-300 transition-colors cursor-pointer"
             >
               <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -182,22 +181,22 @@ export function CanvasCard({
         </div>
 
         {/* Frosted Vault Countdown Core */}
-        <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-5 py-7 text-center">
-          <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-300/35 bg-amber-400/15 text-amber-200 shadow-[0_0_28px_-6px_rgba(245,158,11,0.55)]">
-            <Lock className="h-5 w-5" aria-hidden="true" />
+        <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 py-8 text-center">
+          <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-amber-300/25 bg-amber-400/10 text-amber-200">
+            <Lock className="h-4.5 w-4.5" aria-hidden="true" />
           </span>
 
-          <h3 className="mt-3.5 font-display text-lg font-semibold tracking-tight text-white [text-wrap:balance]">
+          <h3 className="mt-4 font-display text-lg font-semibold tracking-tight text-white [text-wrap:balance]">
             Sealed until {unlockDateLabel}
           </h3>
-          <p className="mt-1 max-w-sm text-xs leading-relaxed text-zinc-300/85">
-            {item.capsuleHint || 'This frame is locked inside an AETHER Time Capsule until its reveal window opens.'}
+          <p className="mt-1.5 max-w-sm text-xs leading-relaxed text-zinc-400">
+            {item.capsuleHint || 'Locked inside a Time Capsule until its reveal window opens.'}
           </p>
 
           {/* Ticking Monospace Countdown Digits */}
           <div
             aria-label="Countdown until unlock"
-            className="mt-4 grid grid-cols-4 gap-2 w-full max-w-[290px]"
+            className="mt-5 grid grid-cols-4 gap-2 w-full max-w-[280px]"
           >
             {[
               { label: 'DAYS', val: parts.days },
@@ -207,12 +206,12 @@ export function CanvasCard({
             ].map((cell) => (
               <div
                 key={cell.label}
-                className="rounded-xl border border-white/[0.12] bg-black/45 px-2 py-2 backdrop-blur-md"
+                className="rounded-xl border border-white/[0.07] bg-white/[0.03] px-2 py-2.5"
               >
-                <p className="font-mono text-base sm:text-lg font-semibold tabular-nums text-white">
+                <p className="font-mono text-base font-semibold tabular-nums text-white">
                   {cell.val}
                 </p>
-                <p className="font-mono text-[9px] tracking-[0.12em] text-amber-300/85">
+                <p className="mt-0.5 font-mono text-[9px] tracking-[0.12em] text-zinc-500">
                   {cell.label}
                 </p>
               </div>
@@ -226,7 +225,7 @@ export function CanvasCard({
                 playChime('unlock');
                 onUnlockCapsule(item.id);
               }}
-              className="mt-4 inline-flex h-8 items-center gap-1.5 rounded-full border border-amber-300/35 bg-amber-400/12 px-3.5 text-[11px] font-medium text-amber-100 hover:bg-amber-400/22 transition-colors whitespace-nowrap cursor-pointer"
+              className="mt-5 inline-flex h-8 items-center gap-1.5 rounded-full bg-amber-400/12 px-3.5 text-[11px] font-medium text-amber-200 hover:bg-amber-400/20 transition-colors whitespace-nowrap cursor-pointer"
             >
               <Unlock className="h-3 w-3" aria-hidden="true" />
               <span>Unlock early</span>
@@ -235,7 +234,7 @@ export function CanvasCard({
         </div>
 
         {/* Bottom Actions Bar */}
-        <div className="relative z-10 mx-5 flex items-center justify-between gap-2 border-t border-white/[0.09] py-2.5">
+        <div className="relative z-10 mx-5 sm:mx-6 flex items-center justify-between gap-2 border-t border-white/[0.06] py-3">
           <div className="flex items-center gap-0.5">
             <SparkButton
               count={item.sparks}
@@ -247,7 +246,7 @@ export function CanvasCard({
               type="button"
               onClick={() => onOpenComments(item)}
               aria-label={`Open comments (${item.comments.length})`}
-              className="inline-flex h-8 items-center gap-1.5 rounded-xl px-2.5 text-zinc-300 hover:bg-white/[0.08] hover:text-white transition-colors cursor-pointer"
+              className="inline-flex h-8 items-center gap-1.5 rounded-xl px-2.5 text-zinc-400 hover:bg-white/[0.06] hover:text-white transition-colors cursor-pointer"
             >
               <MessageSquare className="h-[14px] w-[14px]" aria-hidden="true" />
               <span className="font-mono text-[11px] tabular-nums">
@@ -256,26 +255,26 @@ export function CanvasCard({
             </button>
           </div>
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-0.5">
             <button
               type="button"
               onClick={handleBeam}
               title={`Beam teaser to ${activeChatName} in Warp Chat`}
-              className={`inline-flex h-8 items-center gap-1.5 rounded-xl border px-2.5 text-[11px] font-medium transition-all whitespace-nowrap cursor-pointer ${
+              className={`inline-flex h-8 items-center gap-1.5 rounded-xl px-2.5 text-[11.5px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
                 justBeamed
-                  ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-200'
-                  : 'border-white/[0.11] bg-white/[0.05] text-zinc-100 hover:border-emerald-400/45 hover:bg-emerald-500/15 hover:text-emerald-200'
+                  ? 'bg-emerald-500/15 text-emerald-300'
+                  : 'text-zinc-400 hover:bg-white/[0.06] hover:text-amber-200'
               }`}
             >
               {justBeamed ? (
                 <>
-                  <Check className="h-3 w-3" aria-hidden="true" />
+                  <Check className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Beamed</span>
                 </>
               ) : (
                 <>
-                  <Clock className="h-3 w-3 text-amber-300" aria-hidden="true" />
-                  <span>Beam Teaser</span>
+                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Beam</span>
                 </>
               )}
             </button>
@@ -312,10 +311,10 @@ export function CanvasCard({
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
         id={`canvas-${item.id}`}
-        className={`group relative flex min-h-[450px] flex-col overflow-hidden rounded-[26px] border bg-zinc-950 transition-colors duration-200 ${
+        className={`group relative flex min-h-[450px] flex-col overflow-hidden rounded-[22px] border bg-zinc-950 transition-colors duration-200 ${
           highlighted
-            ? 'border-emerald-400/70 shadow-[0_0_32px_-8px_rgba(16,185,129,0.55)]'
-            : 'border-white/[0.1] hover:border-white/[0.2]'
+            ? 'border-emerald-400/65'
+            : 'border-white/[0.07] hover:border-white/[0.15]'
         } ${className}`}
       >
         <div className="absolute inset-0">
@@ -331,66 +330,65 @@ export function CanvasCard({
         </div>
 
         {/* Top Left Author Overlay */}
-        <div className="relative z-20 flex items-center justify-between gap-2 p-3.5 pr-24 pointer-events-none">
+        <div className="relative z-20 flex items-center justify-between gap-2 p-4 pr-24 pointer-events-none">
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
               onOpenProfile(author.id);
             }}
-            className="pointer-events-auto inline-flex items-center gap-2 rounded-full pr-2 text-left transition-opacity hover:opacity-90 cursor-pointer"
+            className="pointer-events-auto inline-flex items-center gap-2.5 rounded-full pr-2 text-left transition-opacity hover:opacity-90 cursor-pointer"
           >
             <OrbAvatar
               name={author.name}
               src={author.avatarUrl}
               tone={author.ringTone}
               size="sm"
-              orbit
             />
             <span className="min-w-0 drop-shadow-sm">
               <span className="block truncate font-display text-xs font-semibold text-white">
                 {author.name}
               </span>
-              <span className="block truncate font-mono text-[10px] text-white/75">
+              <span className="block truncate text-[10.5px] text-white/70">
                 {formatRelativeTime(item.createdAt)} · {item.vibeLabel}
               </span>
             </span>
           </button>
         </div>
 
-        {/* Spacer opens Cinema theater on double/single click */}
+        {/* Spacer opens Cinema theater on click */}
         <button
           type="button"
           onClick={() => onOpenCinema(item.id)}
           aria-label={`Open ${item.title || 'video'} in Cinema mode`}
           className="relative z-10 flex-1 w-full cursor-pointer flex items-center justify-center group/expand"
         >
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/50 px-3 py-1.5 text-[11px] font-medium text-white opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover/expand:opacity-100">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-black/55 px-3.5 py-1.5 text-[11px] font-medium text-white opacity-0 backdrop-blur-md transition-opacity duration-200 group-hover/expand:opacity-100">
             <Maximize2 className="h-3 w-3" aria-hidden="true" />
-            <span>Open in Cinema</span>
+            <span>Cinema</span>
           </span>
         </button>
 
         {/* Bottom Caption + Actions over scrim */}
-        <div className="relative z-20 p-4 pt-6 space-y-3">
+        <div className="relative z-20 p-5 pt-8 space-y-3.5">
           <div>
             {item.title && (
-              <h3 className="font-display text-lg font-semibold leading-snug tracking-tight text-white drop-shadow-sm [text-wrap:balance]">
+              <h3 className="font-display text-lg font-semibold leading-snug tracking-tight text-white [text-wrap:balance]">
                 {item.title}
               </h3>
             )}
-            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-200/90">
+            <p className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-zinc-200/85">
               {item.body}
             </p>
             {item.audioLabel && (
-              <p className="mt-2 inline-flex items-center gap-1.5 font-mono text-[10.5px] text-emerald-300/95">
-                <Music2 className="h-3 w-3 shrink-0" aria-hidden="true" />
+              <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] text-zinc-300/80">
+                <Music2 className="h-3 w-3 shrink-0 text-emerald-400" aria-hidden="true" />
                 <span className="truncate">{item.audioLabel}</span>
               </p>
             )}
           </div>
 
-          <div className="flex items-center justify-between gap-1 border-t border-white/12 pt-2.5">
+          <div className="flex items-center justify-between gap-1 border-t border-white/10 pt-3">
             <div className="flex items-center gap-0.5">
               <SparkButton
                 count={item.sparks}
@@ -414,25 +412,25 @@ export function CanvasCard({
               </button>
             </div>
 
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-0.5">
               <button
                 type="button"
                 onClick={handleBeam}
                 title={`Beam to ${activeChatName} in Warp Chat`}
-                className={`inline-flex h-8 items-center gap-1.5 rounded-xl border px-2.5 text-[11px] font-medium backdrop-blur-md transition-all whitespace-nowrap cursor-pointer ${
+                className={`inline-flex h-8 items-center gap-1.5 rounded-xl px-2.5 text-[11.5px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
                   justBeamed
-                    ? 'border-emerald-400/70 bg-emerald-500/30 text-emerald-100'
-                    : 'border-white/18 bg-white/10 text-white hover:border-emerald-400/50 hover:bg-emerald-500/20 hover:text-emerald-200'
+                    ? 'bg-emerald-500/25 text-emerald-200'
+                    : 'text-zinc-200 hover:bg-white/12 hover:text-emerald-200'
                 }`}
               >
                 {justBeamed ? (
                   <>
-                    <Check className="h-3 w-3" aria-hidden="true" />
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Beamed</span>
                   </>
                 ) : (
                   <>
-                    <Send className="h-3 w-3" aria-hidden="true" />
+                    <Send className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Beam</span>
                   </>
                 )}
@@ -475,25 +473,17 @@ export function CanvasCard({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
       id={`canvas-${item.id}`}
-      className={`aether-glass group relative flex flex-col justify-between overflow-hidden rounded-[26px] border transition-colors duration-200 ${
+      className={`aether-glass group relative flex flex-col justify-between overflow-hidden rounded-[22px] border transition-colors duration-200 ${
         highlighted
-          ? 'border-emerald-400/70 shadow-[0_0_32px_-8px_rgba(16,185,129,0.5)]'
-          : 'border-white/[0.08] hover:border-white/[0.17]'
+          ? 'border-emerald-400/65'
+          : 'border-white/[0.065] hover:border-white/[0.13]'
       } ${className}`}
     >
-      {/* Restrained directional ambient wash on Short Thought & Poll cards */}
-      {(isThought || item.kind === 'poll') && (
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${tone.softWash}`}
-        />
-      )}
-
       <div className="relative z-10 flex flex-1 flex-col">
         {/* Photo Media Slot */}
         {item.mediaUrl && (
           <div className="p-2 pb-0">
-            <div className="overflow-hidden rounded-[19px]">
+            <div className="overflow-hidden rounded-[14px]">
               <ResilientImage
                 src={item.mediaUrl}
                 alt={item.mediaAlt || item.title || `Photo by ${author.name}`}
@@ -506,7 +496,7 @@ export function CanvasCard({
         )}
 
         {/* Unboxed Author + Inline Vibe Metadata */}
-        <div className="flex items-center justify-between gap-2 px-5 pt-4 pb-2">
+        <div className="flex items-center justify-between gap-2 px-5 sm:px-6 pt-5 pb-2">
           <button
             type="button"
             onClick={() => onOpenProfile(author.id)}
@@ -522,7 +512,7 @@ export function CanvasCard({
               <p className="truncate font-display text-[13px] font-semibold text-zinc-100 group-hover/auth:underline">
                 {author.name}
               </p>
-              <p className="flex items-center gap-1.5 truncate text-[11px] text-zinc-400">
+              <p className="flex items-center gap-1.5 truncate text-[11px] text-zinc-500">
                 <span className="font-mono tabular-nums">
                   {formatRelativeTime(item.createdAt)}
                 </span>
@@ -533,7 +523,7 @@ export function CanvasCard({
                   </>
                 )}
                 <span aria-hidden="true">·</span>
-                <span className={tone.text}>{item.vibeLabel}</span>
+                <span className={`${tone.text} opacity-85`}>{item.vibeLabel}</span>
               </p>
             </div>
           </button>
@@ -553,8 +543,8 @@ export function CanvasCard({
 
         {/* Title & Body Copy */}
         <div
-          className={`flex-1 px-5 pb-4 ${
-            isThought ? 'flex flex-col justify-center py-4' : 'pt-1'
+          className={`flex-1 px-5 sm:px-6 pb-5 ${
+            isThought ? 'flex flex-col justify-center py-5' : 'pt-1.5'
           }`}
         >
           {item.title && (
@@ -570,9 +560,9 @@ export function CanvasCard({
           )}
           {item.body && (!item.poll || item.body !== item.title) && (
             <p
-              className={`whitespace-pre-line leading-relaxed text-zinc-300/90 ${
+              className={`whitespace-pre-line leading-relaxed text-zinc-300/85 ${
                 item.title ? 'mt-2' : ''
-              } ${isThought ? 'text-[15px] leading-[1.68]' : 'text-[13.5px]'}`}
+              } ${isThought ? 'text-[15px] leading-[1.72]' : 'text-[13.5px] leading-[1.65]'}`}
             >
               {item.body}
             </p>
@@ -638,7 +628,7 @@ export function CanvasCard({
       </div>
 
       {/* Bottom Interactive Bar */}
-      <div className="relative z-10 mx-5 flex items-center justify-between gap-2 border-t border-white/[0.07] py-2.5">
+      <div className="relative z-10 mx-5 sm:mx-6 flex items-center justify-between gap-2 border-t border-white/[0.06] py-3">
         <div className="flex items-center gap-0.5">
           <SparkButton
             count={item.sparks}
@@ -651,7 +641,7 @@ export function CanvasCard({
             type="button"
             onClick={() => onOpenComments(item)}
             aria-label={`Open comments (${item.comments.length})`}
-            className="inline-flex h-8 items-center gap-1.5 rounded-xl px-2.5 text-zinc-400 hover:bg-white/[0.07] hover:text-white transition-colors cursor-pointer"
+            className="inline-flex h-8 items-center gap-1.5 rounded-xl px-2.5 text-zinc-400 hover:bg-white/[0.06] hover:text-white transition-colors cursor-pointer"
           >
             <MessageSquare className="h-[14px] w-[14px]" aria-hidden="true" />
             <span className="font-mono text-[11px] tabular-nums">
@@ -660,28 +650,28 @@ export function CanvasCard({
           </button>
         </div>
 
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-0.5">
           <button
             type="button"
             onClick={handleBeam}
             title={`Beam to ${activeChatName} in Warp Chat`}
-            className={`inline-flex h-8 items-center gap-1.5 rounded-xl border px-2.5 text-[11px] font-medium transition-all whitespace-nowrap cursor-pointer ${
+            className={`inline-flex h-8 items-center gap-1.5 rounded-xl px-2.5 text-[11.5px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
               justBeamed
-                ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-200'
-                : 'border-white/[0.09] bg-white/[0.04] text-zinc-200 hover:border-emerald-400/45 hover:bg-emerald-500/15 hover:text-emerald-200'
+                ? 'bg-emerald-500/15 text-emerald-300'
+                : 'text-zinc-400 hover:bg-white/[0.06] hover:text-emerald-300'
             }`}
           >
             {justBeamed ? (
               <>
-                <Check className="h-3 w-3" aria-hidden="true" />
+                <Check className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Beamed</span>
               </>
             ) : (
               <>
-                <Send className="h-3 w-3 text-emerald-400" aria-hidden="true" />
-                <span>Beam to Chat</span>
+                <Send className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Beam</span>
                 {item.beams > 0 && (
-                  <span className="hidden sm:inline font-mono text-[10px] tabular-nums text-zinc-400">
+                  <span className="font-mono text-[10.5px] tabular-nums text-zinc-500">
                     {formatCount(item.beams)}
                   </span>
                 )}

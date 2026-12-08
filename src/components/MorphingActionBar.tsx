@@ -74,7 +74,7 @@ export function MorphingActionBar({
           chatOpen ? 'pointer-events-none translate-y-4 opacity-0' : 'translate-y-0 opacity-100'
         }`}
       >
-        <div className="aether-glass-strong mx-auto grid max-w-md grid-cols-7 items-center gap-0.5 rounded-[22px] border border-white/[0.15] px-1.5 py-1.5 shadow-[0_20px_50px_-12px_rgba(0,0,0,0.95),0_0_0_1px_rgba(255,255,255,0.04)]">
+        <div className="aether-glass-strong mx-auto grid max-w-md grid-cols-7 items-center gap-0.5 rounded-[20px] border border-white/[0.1] px-1.5 py-1.5">
           {MODE_OPTIONS.map((opt) => {
             const Icon = opt.icon;
             const active = mode === opt.id && !chatOpen;
@@ -85,14 +85,14 @@ export function MorphingActionBar({
                 onClick={() => onChangeMode(opt.id)}
                 aria-current={active ? 'page' : undefined}
                 aria-label={opt.label}
-                className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-2xl py-1.5 px-0.5 transition-colors cursor-pointer ${
+                className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-[14px] py-1.5 px-0.5 transition-colors cursor-pointer ${
                   active
                     ? 'bg-white text-[#09090B]'
-                    : 'text-zinc-400 active:bg-white/[0.1] hover:text-zinc-100'
+                    : 'text-zinc-400 active:bg-white/[0.08] hover:text-zinc-100'
                 }`}
               >
-                <Icon className="h-[17px] w-[17px] shrink-0" aria-hidden="true" />
-                <span className="text-[9px] leading-none font-medium tracking-tight whitespace-nowrap">
+                <Icon className="h-[16px] w-[16px] shrink-0" aria-hidden="true" />
+                <span className="text-[9.5px] leading-none font-medium tracking-tight whitespace-nowrap">
                   {opt.mobileLabel}
                 </span>
               </button>
@@ -145,13 +145,13 @@ export function MorphingActionBar({
       <div
         ref={pillRef}
         className={`hidden md:block fixed bottom-5 z-40 left-1/2 -translate-x-1/2 transition-[left] duration-300 ${
-          offsetForDock ? 'xl:left-[calc(50%-184px)]' : ''
+          offsetForDock ? 'xl:left-[calc(50%-180px)]' : ''
         }`}
       >
         <motion.div
           layout
           transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-          className="aether-glass-strong flex items-center rounded-full border border-white/[0.15] p-1.5 shadow-[0_24px_60px_-14px_rgba(0,0,0,0.95),0_0_0_1px_rgba(255,255,255,0.04)]"
+          className="aether-glass-strong flex items-center rounded-full border border-white/[0.1] p-1.5"
         >
           <AnimatePresence mode="popLayout" initial={false}>
             {!expanded ? (
@@ -168,14 +168,14 @@ export function MorphingActionBar({
                   onClick={() => setExpanded(true)}
                   aria-expanded={false}
                   aria-label={`Current mode: ${currentMeta.label}. Expand action bar`}
-                  className="inline-flex h-10 items-center gap-2.5 rounded-full px-4 text-xs font-medium text-white hover:bg-white/[0.08] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex h-9 items-center gap-2 rounded-full px-3.5 text-xs font-medium text-white hover:bg-white/[0.08] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <CurrentIcon
-                    className="h-4 w-4 text-emerald-400"
+                    className="h-3.5 w-3.5 text-emerald-400"
                     aria-hidden="true"
                   />
                   <span className="font-display text-[13px] font-medium tracking-tight">
-                    {currentMeta.label}
+                    {currentMeta.short}
                   </span>
                   <ChevronUp
                     className="h-3.5 w-3.5 text-zinc-400"
@@ -188,7 +188,7 @@ export function MorphingActionBar({
                   onClick={onOpenCreate}
                   aria-label="Create new post"
                   title="Create (C)"
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-400 text-[#05140E] hover:bg-emerald-300 transition-transform hover:scale-105 cursor-pointer"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-400 text-[#05140E] hover:bg-emerald-300 transition-colors cursor-pointer"
                 >
                   <Plus className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
                 </button>
@@ -201,7 +201,7 @@ export function MorphingActionBar({
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.18 }}
-                className="flex items-center gap-1 max-w-[calc(100vw-2rem)]"
+                className="flex items-center gap-0.5 max-w-[calc(100vw-2rem)]"
               >
                 {MODE_OPTIONS.map((opt) => {
                   const Icon = opt.icon;
@@ -212,29 +212,28 @@ export function MorphingActionBar({
                       type="button"
                       onClick={() => onChangeMode(opt.id)}
                       aria-pressed={active}
-                      className={`inline-flex h-10 items-center gap-1.5 lg:gap-2 rounded-full px-3 lg:px-4 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         active
                           ? 'bg-white text-[#09090B] font-semibold'
-                          : 'text-zinc-300 hover:bg-white/[0.09] hover:text-white'
+                          : 'text-zinc-400 hover:bg-white/[0.07] hover:text-zinc-100'
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                      <span className="hidden lg:inline">{opt.label}</span>
-                      <span className="lg:hidden">{opt.short}</span>
+                      <span>{opt.short}</span>
                     </button>
                   );
                 })}
 
                 <span
                   aria-hidden="true"
-                  className="mx-0.5 h-5 w-px bg-white/12 shrink-0"
+                  className="mx-1 h-4 w-px bg-white/[0.1] shrink-0"
                 />
 
                 <button
                   type="button"
                   onClick={onOpenCreate}
                   title={mode === 'pods' ? 'Create New Pod (C)' : 'Create (C)'}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-full bg-emerald-400 px-3.5 lg:px-4 text-xs font-semibold text-[#05140E] hover:bg-emerald-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-full bg-emerald-400 px-3.5 text-xs font-semibold text-[#05140E] hover:bg-emerald-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5 shrink-0" strokeWidth={2.5} aria-hidden="true" />
                   <span>Create</span>
@@ -244,8 +243,8 @@ export function MorphingActionBar({
                   type="button"
                   onClick={() => setExpanded(false)}
                   aria-label="Collapse action bar"
-                  title="Collapse pill"
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-zinc-400 hover:bg-white/[0.08] hover:text-white cursor-pointer"
+                  title="Collapse"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-zinc-500 hover:bg-white/[0.07] hover:text-zinc-200 cursor-pointer"
                 >
                   <X className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>

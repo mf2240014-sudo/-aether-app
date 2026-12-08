@@ -71,14 +71,14 @@ export function PodsHub({
   ];
 
   return (
-    <section aria-label="Pods community hub" className="space-y-5">
-      {/* Toolbar: Segmented Filters + Live Summary + Create New Pod CTA */}
-      <div className="aether-glass flex flex-col gap-3 rounded-[24px] border border-white/[0.08] p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
-        <div className="flex flex-wrap items-center gap-3">
+    <section aria-label="Pods community hub" className="space-y-6">
+      {/* Toolbar: Open Segmented Filters + Live Summary + Create New Pod CTA */}
+      <div className="flex flex-col gap-3 border-b border-white/[0.06] pb-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center gap-4">
           <div
             role="tablist"
             aria-label="Filter community pods"
-            className="inline-flex items-center gap-1 rounded-xl border border-white/[0.08] bg-black/40 p-1"
+            className="inline-flex items-center gap-1 rounded-full bg-white/[0.04] p-1"
           >
             {filterTabs.map((tab) => {
               const active = filter === tab.id;
@@ -89,10 +89,10 @@ export function PodsHub({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(tab.id)}
-                  className={`inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
                       ? 'bg-white text-[#09090B] font-semibold'
-                      : 'text-zinc-300 hover:bg-white/[0.06] hover:text-white'
+                      : 'text-zinc-400 hover:text-white'
                   }`}
                 >
                   <span>{tab.label}</span>
@@ -108,22 +108,22 @@ export function PodsHub({
             })}
           </div>
 
-          <p className="hidden md:flex items-center gap-2 text-xs text-zinc-400">
-            <span className="font-mono tabular-nums text-emerald-300">
+          <p className="hidden md:flex items-center gap-2 text-xs text-zinc-500">
+            <span className="font-mono tabular-nums text-emerald-400">
               {totalOnline} active
             </span>
             <span aria-hidden="true">·</span>
-            <span>{pods.length} live voice lounges</span>
+            <span>{pods.length} lounges</span>
           </p>
         </div>
 
         <button
           type="button"
           onClick={onOpenCreatePod}
-          className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-emerald-400 px-4 text-xs font-semibold text-[#05140E] hover:bg-emerald-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-emerald-400 px-4 text-xs font-semibold text-[#05140E] hover:bg-emerald-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
-          <Plus className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-          <span>Create New Pod</span>
+          <Plus className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden="true" />
+          <span>New Pod</span>
         </button>
       </div>
 
@@ -158,7 +158,7 @@ export function PodsHub({
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3 items-stretch">
+        <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 items-stretch">
           {visiblePods.map((pod, idx) => {
             const style = RING_STYLES[pod.tone];
             const speakingCount = pod.voiceMembers.filter((m) => m.isSpeaking).length;
@@ -175,27 +175,21 @@ export function PodsHub({
                   delay: Math.min(idx * 0.04, 0.16),
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="aether-glass group relative flex flex-col overflow-hidden rounded-[26px] border border-white/[0.09] hover:border-white/[0.2] transition-colors duration-200"
+                className="aether-glass group relative flex flex-col overflow-hidden rounded-[22px] border border-white/[0.065] hover:border-white/[0.14] transition-colors duration-200"
               >
-                {/* Directional top glow matching Pod tone */}
-                <div
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute inset-x-0 top-0 h-44 bg-gradient-to-b ${style.softWash}`}
-                />
-
-                {/* Edge-inset 16:9 Cover Visual */}
+                {/* Edge-inset Cover Visual */}
                 <div className="relative p-2 pb-0">
                   <button
                     type="button"
                     onClick={() => onOpenPod(pod.id)}
                     aria-label={`Open ${pod.name}`}
-                    className="relative block w-full overflow-hidden rounded-[19px] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-emerald-400"
+                    className="relative block w-full overflow-hidden rounded-[14px] text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-emerald-400"
                   >
                     <ResilientImage
                       src={pod.coverUrl}
                       alt={pod.coverAlt}
                       cropEdge={pod.cropEdge}
-                      className="h-44 w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
+                      className="h-44 w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
                     />
 
                     {/* Scrim for guaranteed legibility */}
@@ -267,15 +261,11 @@ export function PodsHub({
                 </div>
 
                 {/* Card Copy & Unboxed Metadata */}
-                <div className="relative z-10 flex flex-1 flex-col px-5 pt-4 pb-4">
-                  <p className="flex items-center gap-1.5 truncate text-[11px] text-zinc-400">
-                    <span className={style.text}>{pod.category}</span>
+                <div className="relative z-10 flex flex-1 flex-col px-5 sm:px-6 pt-5 pb-4">
+                  <p className="flex items-center gap-1.5 truncate text-[11px] text-zinc-500">
+                    <span className={`${style.text} opacity-90`}>{pod.category}</span>
                     <span aria-hidden="true">·</span>
                     <span className="truncate">{pod.locationScope}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="font-mono tabular-nums text-zinc-300">
-                      {formatCount(pod.memberCount)}
-                    </span>
                   </p>
 
                   <button
@@ -314,9 +304,9 @@ export function PodsHub({
                 </div>
 
                 {/* Bottom Action Footer */}
-                <div className="relative z-10 mx-5 flex items-center justify-between gap-2 border-t border-white/[0.07] py-3">
-                  <span className="font-mono text-[11px] tabular-nums text-zinc-400">
-                    {pod.memberCount.toLocaleString()} members
+                <div className="relative z-10 mx-5 sm:mx-6 flex items-center justify-between gap-2 border-t border-white/[0.06] py-3.5">
+                  <span className="font-mono text-[11px] tabular-nums text-zinc-500">
+                    {formatCount(pod.memberCount)} members
                   </span>
 
                   <div className="flex items-center gap-1.5">
@@ -324,10 +314,10 @@ export function PodsHub({
                       type="button"
                       onClick={() => onToggleJoin(pod.id)}
                       aria-pressed={pod.joined}
-                      className={`inline-flex h-8 items-center gap-1 rounded-xl border px-3 text-[11.5px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      className={`inline-flex h-8 items-center gap-1 rounded-full px-3 text-[11.5px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                         pod.joined
-                          ? 'border-white/[0.1] bg-white/[0.05] text-zinc-200 hover:border-rose-400/35 hover:text-rose-200'
-                          : 'border-emerald-400/50 bg-emerald-500/20 text-emerald-100 hover:bg-emerald-500/30'
+                          ? 'bg-white/[0.06] text-zinc-300 hover:bg-rose-500/12 hover:text-rose-200'
+                          : 'bg-emerald-500/15 text-emerald-200 hover:bg-emerald-500/25'
                       }`}
                     >
                       {pod.joined ? (
@@ -343,7 +333,7 @@ export function PodsHub({
                     <button
                       type="button"
                       onClick={() => onOpenPod(pod.id)}
-                      className="inline-flex h-8 items-center gap-1 rounded-xl bg-white px-3 text-[11.5px] font-semibold text-[#09090B] hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                      className="inline-flex h-8 items-center gap-1 rounded-full bg-white px-3.5 text-[11.5px] font-semibold text-[#09090B] hover:bg-zinc-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       <span>Open</span>
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
